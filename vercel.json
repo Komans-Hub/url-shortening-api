@@ -1,0 +1,9 @@
+{
+  "framework": "vite",
+  "rewrites": [
+    {
+      "source": "/:page(pricing|login|signup|resources|blog|developers|support|about|team|careers|contact)",
+      "destination": "/index.html"
+    }
+  ]
+}

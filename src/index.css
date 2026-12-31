@@ -1,0 +1,80 @@
+@import "tailwindcss";
+@import "./layout.css" layer(components);
+
+@theme {
+  --font-sans: "Poppins", sans-serif;
+  --color-cyan: hsl(180 66% 49%);
+  --color-cyan-hover: #9be3e2;
+  --color-purple: hsl(257 27% 26%);
+  --color-error: hsl(0 87% 67%);
+  --color-warning: #ffb9b9;
+  --color-silver: hsl(0 0% 75%);
+  --color-grayish: hsl(257 7% 63%);
+  --color-ink: hsl(255 11% 22%);
+  --color-night: hsl(260 8% 14%);
+  --color-muted: #676473;
+  --color-body: var(--color-muted);
+  --color-heading: var(--color-ink);
+  --color-surface: white;
+  --color-panel: #f0f1f6;
+  --color-link: #006f70;
+  --radius-card: 0.3125rem;
+  --radius-panel: 0.625rem;
+}
+
+@layer base {
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --color-surface: #24212f;
+    --color-panel: #191721;
+    --color-heading: white;
+    --color-body: #c9c6d5;
+    --color-link: var(--color-cyan);
+  }
+  body {
+    @apply bg-surface font-sans text-lg font-medium text-body;
+  }
+  button, a { cursor: pointer; }
+  :focus-visible {
+    outline: 3px solid var(--color-link);
+    outline-offset: 4px;
+  }
+  :is(.shorten-form, .boost, footer, .mobile-menu) :focus-visible {
+    outline-color: white;
+  }
+  :target { scroll-margin-top: 4rem; }
+  @media (prefers-reduced-motion: no-preference) {
+    button, a {
+      transition: background-color 160ms, color 160ms;
+    }
+  }
+}
+
+@layer components {
+  .action, .cta {
+    @apply inline-flex items-center justify-center bg-cyan font-bold text-night hover:bg-cyan-hover;
+  }
+  .action[aria-disabled="true"] {
+    @apply cursor-progress bg-cyan-hover;
+  }
+  .action[data-copied="true"] {
+    @apply bg-purple text-white;
+  }
+  .cta {
+    @apply min-h-14 rounded-full px-10 text-xl;
+  }
+  .section-title {
+    @apply text-[1.75rem] leading-12 font-bold tracking-[-0.025em] lg:text-[2.5rem];
+  }
+  .wordmark { width: 7.5625rem; height: 2.0625rem; }
+  footer .wordmark, [data-theme="dark"] .wordmark { filter: brightness(0) invert(1); }
+  .mobile-menu {
+    @apply absolute inset-x-0 top-14 z-10 flex flex-col gap-7 rounded-panel bg-purple px-6 py-10 text-center text-lg text-white;
+  }
+  .mobile-menu a:not(.action):hover { @apply text-cyan; }
+  .social {
+    display: block;
+    background: currentColor;
+    mask: var(--icon) center / contain no-repeat;
+  }
+}
