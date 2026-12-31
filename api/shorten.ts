@@ -1,5 +1,5 @@
 import type { IncomingMessage, ServerResponse } from 'node:http'
-import { validateUrl, isShortLink } from '../src/url.ts'
+import { validateUrl, isShortLink } from '../src/url.js'
 
 type Request = IncomingMessage & { body?: unknown }
 
